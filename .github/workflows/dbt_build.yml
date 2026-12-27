@@ -5,9 +5,9 @@ name: dbt build & publish
 on:
   push:
     branches: [main]
-    paths:
-      - "project_1/**"
-      - ".github/workflows/dbt_build.yml"
+    # paths:
+    #   - "project_1/**"
+    #   - ".github/workflows/dbt_build.yml"
   schedule:
     - cron: "17 6 * * 1" # Mondays — the pipeline runs while you sleep
   workflow_dispatch: # …and a manual Run button
@@ -16,16 +16,16 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: project_1
+    # defaults:
+    #   run:
+    #     working-directory: project_1
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
       - run: uv run python scripts/download_data.py
       - run: uv run dbt build --profiles-dir ../ci
-        working-directory: project_1/analytics
+        working-directory: Analytics
       # Monorepo-only (not in the student copy): store job_postings as a table in
       # the published warehouse, so a remote ATTACH can query it. The model stays
       # a view in the course code. duckdb pinned to the version this was tested on.
